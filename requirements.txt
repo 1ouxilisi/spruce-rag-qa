@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.36
+openai>=1.30
+python-dotenv>=1.0
+qdrant-client>=1.10
+fastembed>=0.3
+rank-bm25>=0.2.2
+jieba>=0.42.1
+numpy>=1.26
+pytest>=8.0
