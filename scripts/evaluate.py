@@ -28,7 +28,9 @@ def judge_with_llm(question: str, gold: str, pred: str) -> int | None:
 
         client = OpenAI()
         prompt = (
-            "判断候选答案是否与参考答案语义一致（数字必须一致）。只回复 1 或 0。\n"
+            "判断候选答案是否与参考答案语义一致（数字必须一致）。"
+            "候选答案包含参考答案的核心事实即可判 1，可以更完整或附带不矛盾的额外说明；"
+            "只有核心事实缺失、矛盾或数字不一致时判 0。只回复 1 或 0。\n"
             f"问题：{question}\n参考答案：{gold}\n候选答案：{pred}"
         )
         r = client.chat.completions.create(

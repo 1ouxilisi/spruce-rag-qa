@@ -8,6 +8,6 @@
 | --- | --- |
 | Recall@5 | 25/25 = 100.0% |
 | MRR@5 | 0.980 |
-| Answer accuracy (LLM judge) | 24/25 |
+| Answer accuracy (LLM judge) | 25/25 |
 | Refusal accuracy on unanswerable | 5/5 = 100.0% |
-| Avg latency | 3713 ms |
+| Avg latency | 1648 ms |

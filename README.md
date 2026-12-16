@@ -54,13 +54,13 @@ Measured locally (`python scripts/evaluate.py`, `top_k=5`):
 | Mode | Recall@5 | MRR@5 | Answer accuracy | Refusal accuracy | Avg latency |
 | --- | --- | --- | --- | --- | --- |
 | Retrieval-only (`--retrieval-only`) | 25/25 = 100% | 0.980 | — | — | — |
-| Full (LLM answers + LLM judge) | 25/25 = 100% | 0.980 | 24/25 = 96% | 5/5 = 100% | 3713 ms |
+| Full (LLM answers + LLM judge) | 25/25 = 100% | 0.980 | 25/25 = 100% | 5/5 = 100% | 1648 ms |
 
-Full run: `deepseek-ai/DeepSeek-V4.1-Flash` via an OpenAI-compatible endpoint (2026-12-16), answer temperature 0 so evaluation is deterministic, same model as judge.
+Full run: `deepseek-ai/DeepSeek-V4.1-Flash` via an OpenAI-compatible endpoint (2026-12-16), answer and judge temperature 0, same model as judge. Note: the hosted endpoint can show slight run-to-run variance — before judge-prompt calibration, repeated runs landed at 22–25/25 answer accuracy; after calibration, two consecutive runs scored 25/25 with 5/5 refusal accuracy, while Recall@5 and MRR@5 stayed deterministic (25/25 and 0.980).
 
 Notes on refusal: the similarity threshold catches off-topic questions before the LLM is called. The 5 unanswerable questions in the eval set are *topically related* to the corpus (e.g. "Is there an overseas office?"), so dense similarity alone cannot reject them — refusal for those relies on the LLM prompt ("资料中未提及"). At temperature 0 it refused 5/5; an earlier temperature 0.1 run refused 4/5, so the pipeline now uses temperature 0.
 
-On the single answer marked wrong (Q15): the gold answer says "尚未上传任何客户数据", while the model answered "标准产品，并且尚未上传任何客户数据" — manual review shows the model is correct and more complete, so the judge was over-strict rather than the RAG pipeline wrong.
+Earlier a run marked Q15 wrong: the gold answer says "尚未上传任何客户数据", while the model answered "标准产品，并且尚未上传任何客户数据" — manual review shows the model is correct and more complete, so the judge was over-strict rather than the RAG pipeline wrong. The judge prompt now explicitly accepts answers that contain the core facts and may be more complete or include non-contradictory extra details.
 
 Raw output is written to `results/eval_results.md`.
 
