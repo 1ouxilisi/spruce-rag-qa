@@ -10,7 +10,6 @@ import argparse
 import json
 import os
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,7 +71,6 @@ def main() -> None:
     latencies: list[int] = []
 
     for item in answerable:
-        t0 = time.time()
         hits = retriever.search(item["question"], top_k=args.top_k)
         docs = [h["doc_id"] for h in hits]
         if item["gold_doc"] in docs:

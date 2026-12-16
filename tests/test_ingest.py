@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "app"))
 
-from ingest import chunk_text, read_docs, build_chunks  # noqa: E402
+from ingest import build_chunks, chunk_text, read_docs  # noqa: E402
 
 
 def test_chunk_text_short():

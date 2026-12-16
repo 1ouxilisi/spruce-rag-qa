@@ -2,4 +2,7 @@
 storage/
 __pycache__/
 *.pyc
-.venv/.pytest_cache/
+.venv/
+.pytest_cache/
+.coverage
+*.egg-info/

@@ -78,7 +78,7 @@ class HybridRetriever:
                         "text": c.text,
                     },
                 )
-                for i, (c, vec) in enumerate(zip(chunks, vectors))
+                for i, (c, vec) in enumerate(zip(chunks, vectors, strict=True))
             ],
         )
 

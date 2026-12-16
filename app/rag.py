@@ -22,24 +22,38 @@ class RAGPipeline:
         self.api_key = os.getenv("OPENAI_API_KEY", "")
         self.base_url = os.getenv("OPENAI_BASE_URL") or None
         self.model = os.getenv("LLM_MODEL", "deepseek-chat")
+        self.timeout_s = float(os.getenv("LLM_TIMEOUT_S", "30"))
+        self.max_retries = int(os.getenv("LLM_MAX_RETRIES", "1"))
 
     def _call_llm(self, question: str, context: str) -> str:
         if not self.api_key:
             raise RuntimeError("OPENAI_API_KEY is not set. Copy .env.example to .env and fill it.")
         from openai import OpenAI
 
-        client = OpenAI(api_key=self.api_key, base_url=self.base_url)
-        resp = client.chat.completions.create(
-            model=self.model,
-            temperature=0,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"资料：\n{context}\n\n问题：{question}"},
-            ],
+        client = OpenAI(
+            api_key=self.api_key,
+            base_url=self.base_url,
+            timeout=self.timeout_s,
+            max_retries=self.max_retries,
         )
+        try:
+            resp = client.chat.completions.create(
+                model=self.model,
+                temperature=0,
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": f"资料：\n{context}\n\n问题：{question}"},
+                ],
+            )
+        except Exception as exc:  # map SDK timeouts to a stable API-facing error
+            if "timeout" in type(exc).__name__.lower():
+                raise TimeoutError("LLM request timed out") from exc
+            raise
         return (resp.choices[0].message.content or "").strip()
 
     def answer(self, question: str, top_k: int = 5) -> dict:
+        if not question or not question.strip():
+            raise ValueError("question must not be blank")
         t0 = time.time()
         hits = self.retriever.search(question, top_k=top_k)
         best_vec = max((h["vec_score"] for h in hits), default=0.0)
