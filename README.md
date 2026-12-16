@@ -1,12 +1,12 @@
 # Spruce RAG Q&A — Answers with Citations
 
-[![Demo](https://img.shields.io/badge/Demo-add%20link-brightgreen)](<demo-url>)
+[![Demo](https://img.shields.io/badge/Demo-live-brightgreen)](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
 [![Video](https://img.shields.io/badge/Video-3%20min-blue)](<video-url>)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 
 **One-liner:** Ask questions over a folder of documents, get answers with source citations — and a refusal when the documents don't contain the answer.
 
-- **Demo:** `<demo url — Streamlit Community Cloud / HF Spaces>`
+- **Live demo:** [Try Spruce RAG on ModelScope](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
 - **3-min walkthrough video:** `<Loom / YouTube link>`
 - **Evaluation:** [`results/eval_results.md`](results/eval_results.md)
 - **UI preview:** `docs/ui.png` (Streamlit page: answer sentence + citation card)
