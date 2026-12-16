@@ -15,7 +15,7 @@
 
 ![Spruce RAG Streamlit UI](docs/ui.png)
 
-> The demo corpus in `data/corpus/` is 11 fictional company policy documents, so nothing private is published. Point `CORPUS_DIR` at your own folder (or upload a zip in the UI) to reuse it on real documents.
+> The demo corpus in `data/corpus/` is 11 fictional company policy documents, so nothing private is published. Point `CORPUS_DIR` at your own folder to reuse it on real documents.
 
 ---
 
@@ -72,7 +72,7 @@ Raw output is written to `results/eval_results.md`.
 git clone https://github.com/1ouxilisi/spruce-rag-qa.git && cd spruce-rag-qa
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # fill OPENAI_API_KEY (any OpenAI-compatible endpoint)
+cp .env.example .env          # fill OPENAI_API_KEY and set a real API_TOKEN
 
 python scripts/build_index.py # embeds 11 docs, ~10 s on CPU
 python scripts/evaluate.py --retrieval-only   # no API key needed
@@ -82,7 +82,26 @@ uvicorn app.api:app --reload                  # http://127.0.0.1:8000/docs
 streamlit run app/ui.py                       # http://localhost:8501
 ```
 
-Docker: `docker compose up --build` after building the index.
+Call the API (set `API_TOKEN` in `.env` first; the endpoint refuses to run without it):
+
+```bash
+curl -s http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -H "X-API-Token: $API_TOKEN" \
+  -d '{"question":"P1 故障多久恢复？","top_k":5}'
+```
+
+Docker: build the index locally first (it is mounted into the containers), then `docker compose up --build`.
+
+### API guardrails
+
+- `/ask` requires `X-API-Token` (returns `503` if `API_TOKEN` is unset, `401` if missing/wrong). `/health` stays open.
+- Request bounds: question 1–2,000 chars, `top_k` 1–10, JSON body ≤128 KB; whitespace-only questions are rejected with `422`.
+- In-process rate limit: 30 requests/minute per client IP (`RATE_LIMIT_PER_MINUTE`, `0` disables it).
+- LLM calls use a 30 s timeout and at most 1 SDK retry (`LLM_TIMEOUT_S`, `LLM_MAX_RETRIES`); upstream errors are mapped to generic `504`/`502` responses.
+- The Streamlit UI calls the pipeline in-process for the local/ModelScope demo, so it is intentionally not gated by `API_TOKEN`; add platform auth or a reverse proxy if you expose it publicly.
+
+Tests: `pip install -r requirements-dev.txt && pytest -q` (13 tests: ingest, citation/refusal, API auth, validation, rate limit, timeout mapping). CI also runs Ruff and a Docker build check.
 
 ## 5. Project structure
 
@@ -92,7 +111,8 @@ app/
   ingest.py      # markdown loader + chunker (400 chars / 80 overlap)
   retriever.py   # Qdrant local + BM25 + RRF
   rag.py         # prompt, refusal threshold, citation parsing
-  api.py         # FastAPI /ask
+  api.py         # FastAPI /ask with auth, validation, rate limit
+  security.py    # token/body/rate-limit helpers
   ui.py          # Streamlit demo
 scripts/
   build_index.py
@@ -100,6 +120,7 @@ scripts/
 eval/qa_set.jsonl  # 30 questions (25 answerable, 5 unanswerable)
 tests/test_ingest.py
 tests/test_rag.py        # refusal threshold + citation mapping
+tests/test_api.py        # auth, input bounds, rate limit, timeout mapping
 ```
 
 ## 6. Design decisions & trade-offs
@@ -115,9 +136,9 @@ tests/test_rag.py        # refusal threshold + citation mapping
 ## 7. Limitations & next steps
 
 - Chunking is fixed-size; semantic chunking and table-aware parsing are the next iteration.
-- The eval set is small (30 questions) and written by me; judge accuracy uses an LLM.
+- The eval set is small (30 questions) and written by me; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI.
 - Reranker (e.g. `bge-reranker-v2-m3`) is not included yet; RRF covers most of it at this scale.
-- No auth / rate limiting — this is a demo, not a multi-tenant service.
+- API guardrails are single-process: the rate limiter is in memory per worker (use a gateway or Redis for multi-worker), and there is no user/tenant auth, streaming, or answer-feedback loop yet. `/ask` refuses to serve until `API_TOKEN` is configured; `/health` remains open.
 
 ## License
 
