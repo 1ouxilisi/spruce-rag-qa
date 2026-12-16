@@ -1,13 +1,13 @@
 # Spruce RAG Q&A — Answers with Citations
 
 [![Demo](https://img.shields.io/badge/Demo-live-brightgreen)](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
-[![Video](https://img.shields.io/badge/Video-3%20min-blue)](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/docs/walkthrough.mp4)
+[![Video](https://img.shields.io/badge/Video-3%20min-blue)](https://1ouxilisi.github.io/videos/spruce.html)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 
 **One-liner:** Ask questions over a folder of documents, get answers with source citations — and a refusal when the documents don't contain the answer.
 
 - **Live demo:** [Try Spruce RAG on ModelScope](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
-- **3-min walkthrough video:** [Watch on GitHub](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/docs/walkthrough.mp4)
+- **3-min walkthrough video:** [Watch on GitHub](https://1ouxilisi.github.io/videos/spruce.html)
 - **Evaluation:** [`results/eval_results.md`](results/eval_results.md)
 - **UI preview:** `docs/ui.png` (Streamlit page: answer sentence + citation card)
 
