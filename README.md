@@ -7,7 +7,7 @@
 **One-liner:** Ask questions over a folder of documents, get answers with source citations — and a refusal when the documents don't contain the answer.
 
 - **Live demo:** [Try Spruce RAG on ModelScope](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
-- **3-min walkthrough video:** [Watch on GitHub](https://1ouxilisi.github.io/videos/spruce.html)
+- **3-min walkthrough video:** [Watch 3-min walkthrough](https://1ouxilisi.github.io/videos/spruce.html)
 - **Evaluation:** [`results/eval_results.md`](results/eval_results.md)
 - **UI preview:** `docs/ui.png` (Streamlit page: answer sentence + citation card)
 
