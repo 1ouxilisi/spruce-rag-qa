@@ -25,6 +25,8 @@ jobs:
         run: ruff check .
       - name: Run tests with coverage
         run: pytest -q --cov=app --cov-report=term-missing --cov-fail-under=65
+      - name: Synthetic pilot smoke
+        run: python scripts/synthetic_pilot.py --repeats 2 --out /tmp/synthetic_pilot_report.md
 
   docker:
     runs-on: ubuntu-latest

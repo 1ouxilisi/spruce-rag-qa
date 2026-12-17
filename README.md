@@ -66,6 +66,25 @@ Earlier a run marked Q15 wrong: the gold answer says "尚未上传任何客户�
 
 Raw output is written to `results/eval_results.md`.
 
+### Synthetic pilot (offline, no external users)
+
+To exercise retrieval, threshold refusal, repeat consistency and citation wiring without external users or LLM calls, `scripts/synthetic_pilot.py` builds a fresh local index from the 11-document corpus and runs 30 synthetic answerable queries, 12 clearly off-topic probes, and 5 timed repeat passes.
+
+| Metric | Snapshot (`--repeats 5`) |
+| --- | --- |
+| Retrieval Hit@1 / Hit@5 on synthetic queries | 29/30 = 96.7% / 30/30 = 100% |
+| MRR@5 | 0.983 |
+| Off-topic refused by vector threshold | 10/12 |
+| Threshold false positives caught by stubbed prompt refusal | 2/2 |
+| Exact top-5 repeat ranking consistency | 30/30 |
+| Retrieval throughput | ~349 queries/sec |
+| Retrieval latency p50 / p95 | 2.8 ms / 3.4 ms |
+| Stubbed-LLM citation wiring | 10/10 passed |
+
+Full report: [`results/synthetic_pilot_report.md`](results/synthetic_pilot_report.md). Run: `python scripts/synthetic_pilot.py`.
+
+> Synthetic pilot only: the queries are authored for this pilot (not a held-out human evaluation), the citation/refusal-fallback check stubs the LLM, and latency is local CPU timing. Two generic off-topic queries (`Python`/`高铁`) pass the vector threshold, so full-pipeline refusal there still depends on the LLM prompt; the separate real-LLM eval set checks topically related unanswerable questions (5/5 refusal).
+
 ## 4. Quick start
 
 ```bash
@@ -101,7 +120,7 @@ Docker: build the index locally first (it is mounted into the containers), then 
 - LLM calls use a 30 s timeout and at most 1 SDK retry (`LLM_TIMEOUT_S`, `LLM_MAX_RETRIES`); upstream errors are mapped to generic `504`/`502` responses.
 - The Streamlit UI calls the pipeline in-process for the local/ModelScope demo, so it is intentionally not gated by `API_TOKEN`; add platform auth or a reverse proxy if you expose it publicly.
 
-Tests: `pip install -r requirements-dev.txt && pytest -q` (13 tests: ingest, citation/refusal, API auth, validation, rate limit, timeout mapping). CI also runs Ruff and a Docker build check.
+Tests: `pip install -r requirements-dev.txt && pytest -q` (13 tests: ingest, citation/refusal, API auth, validation, rate limit, timeout mapping). CI also runs Ruff, the offline synthetic pilot smoke check and a Docker build check.
 
 ## 5. Project structure
 
@@ -117,7 +136,10 @@ app/
 scripts/
   build_index.py
   evaluate.py    # Recall@5 / MRR / answer accuracy / refusal accuracy
+  synthetic_pilot.py  # offline synthetic retrieval / refusal / citation-wiring pilot
 eval/qa_set.jsonl  # 30 questions (25 answerable, 5 unanswerable)
+results/eval_results.md
+results/synthetic_pilot_report.md
 tests/test_ingest.py
 tests/test_rag.py        # refusal threshold + citation mapping
 tests/test_api.py        # auth, input bounds, rate limit, timeout mapping
@@ -136,7 +158,7 @@ tests/test_api.py        # auth, input bounds, rate limit, timeout mapping
 ## 7. Limitations & next steps
 
 - Chunking is fixed-size; semantic chunking and table-aware parsing are the next iteration.
-- The eval set is small (30 questions) and written by me; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI.
+- The eval set is small (30 questions) and written by me; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI. The synthetic pilot is a separate self-authored regression/load check, not external-user validation.
 - Reranker (e.g. `bge-reranker-v2-m3`) is not included yet; RRF covers most of it at this scale.
 - API guardrails are single-process: the rate limiter is in memory per worker (use a gateway or Redis for multi-worker), and there is no user/tenant auth, streaming, or answer-feedback loop yet. `/ask` refuses to serve until `API_TOKEN` is configured; `/health` remains open.
 
