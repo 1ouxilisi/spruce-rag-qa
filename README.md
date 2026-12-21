@@ -6,6 +6,8 @@
 [![Video](https://img.shields.io/badge/Video-3%20min-blue)](https://1ouxilisi.github.io/videos/spruce.html)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 
+> **Four-project LLM series:** Spruce RAG (this repo) · [TaskPilot](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [LeadFlow](https://github.com/1ouxilisi/leadflow-ai-automation) · [FramePilot](https://github.com/1ouxilisi/framepilot-vision-agent) — all four case studies in one PDF: [case-studies-en.pdf](https://1ouxilisi.github.io/case-studies-en.pdf)
+
 **One-liner:** Ask questions over a folder of documents, get answers with source citations — and a refusal when the documents don't contain the answer.
 
 - **Live demo:** [Try Spruce RAG on ModelScope](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
