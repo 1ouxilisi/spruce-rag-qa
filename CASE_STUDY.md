@@ -77,6 +77,8 @@ not the one the README originally implied.
 Typical fit: internal policy / product docs / support macros Q&A where "show me the source" and
 "don't make things up" are hard requirements.
 
+**Commercials:** fixed price agreed on scope and acceptance before kick-off. Typical full delivery: USD 4k–11k / ¥30,000–80,000 (3–6 weeks); the one-week plan above is quoted as a fixed-scope pilot. Rates: https://1ouxilisi.github.io/services-en.html
+
 ## Limits (what this is not)
 
 - Corpus is 11 short fictional docs; chunking is fixed-size (400 chars / 80 overlap), no reranker.
