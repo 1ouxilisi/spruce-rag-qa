@@ -28,3 +28,33 @@
 {"id": 28, "question": "云杉数据有没有上市？", "gold_doc": null, "answerable": false, "gold_answer": "资料未提及。"}
 {"id": 29, "question": "云杉数据的 CEO 叫什么名字？", "gold_doc": null, "answerable": false, "gold_answer": "资料未提及。"}
 {"id": 30, "question": "退款可以退到信用卡吗？", "gold_doc": null, "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 31, "question": "云杉数据的研发团队有多少人？", "gold_doc": "company_overview", "answerable": true, "gold_answer": "研发团队60人。"}
+{"id": 32, "question": "截至2026年，云杉数据累计服务了多少家客户？", "gold_doc": "company_overview", "answerable": true, "gold_answer": "300余家。"}
+{"id": 33, "question": "云杉数据的客户覆盖哪些行业？", "gold_doc": "company_overview", "answerable": true, "gold_answer": "制造、零售、政务等行业。"}
+{"id": 34, "question": "专业版的年费是多少？", "gold_doc": "product_pricing", "answerable": true, "gold_answer": "48,000元/年，含20个席位。"}
+{"id": 35, "question": "企业版如何报价？", "gold_doc": "product_pricing", "answerable": true, "gold_answer": "按需定制，需联系销售团队获取报价。"}
+{"id": 36, "question": "按年付费享8折后，基础版每年折合多少元？", "gold_doc": "product_pricing", "answerable": true, "gold_answer": "9,600元/年（12,000×0.8）。"}
+{"id": 37, "question": "私有化部署的起价是多少，是否包含硬件？", "gold_doc": "product_pricing", "answerable": true, "gold_answer": "28万元起，不含硬件。"}
+{"id": 38, "question": "标准上线流程的试运行阶段持续多久？", "gold_doc": "onboarding", "answerable": true, "gold_answer": "2周。"}
+{"id": 39, "question": "标准上线流程由谁负责跟进？", "gold_doc": "onboarding", "answerable": true, "gold_answer": "客户成功经理。"}
+{"id": 40, "question": "P2 级故障的响应时间和恢复时间要求是什么？", "gold_doc": "sla", "answerable": true, "gold_answer": "2小时内响应，1个工作日内恢复。"}
+{"id": 41, "question": "云杉数据多久向客户提供一次服务报告？", "gold_doc": "sla", "answerable": true, "gold_answer": "每月一份。"}
+{"id": 42, "question": "非工作时间提交的普通工单何时处理？", "gold_doc": "support_hours", "answerable": true, "gold_answer": "下一个工作日处理。"}
+{"id": 43, "question": "常规支持服务时间采用哪个时区？", "gold_doc": "support_hours", "answerable": true, "gold_answer": "北京时间（工作日 9:00–18:00）。"}
+{"id": 44, "question": "云杉数据传输和存储分别采用什么加密方式？", "gold_doc": "security", "answerable": true, "gold_answer": "传输采用 TLS 1.3，存储采用 AES-256。"}
+{"id": 45, "question": "退款审核通过后多久退回，怎么退？", "gold_doc": "refund_policy", "answerable": true, "gold_answer": "10个工作日内原路退回。"}
+{"id": 46, "question": "企业版 API 是否限流？", "gold_doc": "api_rate_limits", "answerable": true, "gold_answer": "不限流，按合同约定。"}
+{"id": 47, "question": "超过限流返回 429 后建议怎么重试？", "gold_doc": "api_rate_limits", "answerable": true, "gold_answer": "采用指数退避重试。"}
+{"id": 48, "question": "云杉 Agent 平台提供哪些开发接入方式？", "gold_doc": "agent_platform", "answerable": true, "gold_answer": "Python SDK 与 REST API，可私有化部署。"}
+{"id": 49, "question": "云杉 Agent 平台的人工介入机制叫什么？", "gold_doc": "agent_platform", "answerable": true, "gold_answer": "人工审批节点（Human-in-the-loop）。"}
+{"id": 50, "question": "删除操作会生成什么，能否提供给客户？", "gold_doc": "data_retention", "answerable": true, "gold_answer": "会生成审计记录，可应客户要求提供。"}
+{"id": 51, "question": "合作伙伴推荐线索成交后多久结算返点？", "gold_doc": "partner_program", "answerable": true, "gold_answer": "30天内结算返点。"}
+{"id": 52, "question": "云杉数据的研发团队在哪里办公？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 53, "question": "云杉数据支持哪些语言的界面？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 54, "question": "云杉数据的天使轮融资金额是多少？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 55, "question": "云杉数据是否提供免费试用版？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 56, "question": "云杉数据在成都有办事处吗？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 57, "question": "云杉数据的创始人是谁？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 58, "question": "云杉数据支持支付宝付款吗？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 59, "question": "云杉数据的客服电话是多少？", "answerable": false, "gold_answer": "资料未提及。"}
+{"id": 60, "question": "云杉数据的产品有移动 App 吗？", "answerable": false, "gold_answer": "资料未提及。"}

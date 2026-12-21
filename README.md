@@ -10,7 +10,8 @@
 
 - **Live demo:** [Try Spruce RAG on ModelScope](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
 - **3-min walkthrough video:** [Watch 3-min walkthrough](https://1ouxilisi.github.io/videos/spruce.html)
-- **Evaluation:** [`results/eval_results.md`](results/eval_results.md)
+- **Evaluation:** [`results/eval_results.md`](results/eval_results.md) · 60-question retrieval run: [`results/eval_results_retrieval_60q.md`](results/eval_results_retrieval_60q.md) · ablation: [`results/ablation.md`](results/ablation.md)
+- **Case study (English, 1 page):** [`CASE_STUDY.md`](CASE_STUDY.md)
 - **UI preview:** `docs/ui.png` (Streamlit page: answer sentence + citation card)
 
 ![Spruce RAG Streamlit UI](docs/ui.png)
@@ -28,7 +29,7 @@ This project fixes each with a measurable step:
 1. **Hybrid retrieval** — BM25 (jieba tokenizer) + dense vectors (`BAAI/bge-small-zh-v1.5`), fused with Reciprocal Rank Fusion.
 2. **Refusal threshold** — if the best dense similarity is below `SIM_THRESHOLD`, the pipeline refuses instead of calling the LLM.
 3. **Citation enforcement** — the prompt asks for `[n]` markers; the API maps them back to chunk snippets and returns them as structured `citations`.
-4. **A 30-question eval set** — 25 answerable + 5 unanswerable — reporting Recall@5, MRR, answer accuracy, refusal accuracy and latency.
+4. **A 60-question eval set** — 46 answerable + 14 unanswerable — reporting Recall@5, MRR, answer accuracy, refusal accuracy and latency, plus a retrieval ablation (`scripts/ablation.py`) comparing BM25-only, dense-only and hybrid RRF.
 
 ## 2. Architecture
 
@@ -64,7 +65,26 @@ Notes on refusal: the similarity threshold catches off-topic questions before th
 
 Earlier a run marked Q15 wrong: the gold answer says "尚未上传任何客户数据", while the model answered "标准产品，并且尚未上传任何客户数据" — manual review shows the model is correct and more complete, so the judge was over-strict rather than the RAG pipeline wrong. The judge prompt now explicitly accepts answers that contain the core facts and may be more complete or include non-contradictory extra details.
 
-Raw output is written to `results/eval_results.md`.
+Raw output is written to `results/eval_results.md` (30-question full run).
+
+**Retrieval ablation on the 60-question set** (`python scripts/ablation.py`, offline, no API key; `results/ablation.md`):
+
+| Retriever | Recall@5 | MRR@5 | Hit@1 |
+| --- | --- | --- | --- |
+| BM25 only | 46/46 = 100% | 0.973 | 44/46 = 95.7% |
+| Dense only (`bge-small-zh-v1.5`) | 46/46 = 100% | 0.964 | 43/46 = 93.5% |
+| **Hybrid RRF (shipped)** | **46/46 = 100%** | **0.989** | **45/46 = 97.8%** |
+
+With 11 single-chunk documents Recall@5 saturates; Hit@1 and MRR separate the three. Hybrid fixes
+the BM25-only misses (Q9, Q34) and two of the three dense-only misses (Q5, Q25). On the same
+60-question set the retrieval-only run gets Recall@5 46/46 and MRR@5 0.989
+(`results/eval_results_retrieval_60q.md`); the full LLM run on all 60 questions is not yet done, so
+the table above stays at the original 30-question full run.
+
+The ablation also shows a limit worth stating plainly: the dense similarity threshold alone refuses
+**0/14** of the 60-question unanswerable set, because those questions are topically close to the
+corpus. For them refusal comes from the LLM prompt ("资料中未提及"); the threshold is for clearly
+off-topic probes (10/12 in the synthetic pilot). See `CASE_STUDY.md` for the one-page write-up.
 
 ### Synthetic pilot (offline, no external users)
 
@@ -136,9 +156,13 @@ app/
 scripts/
   build_index.py
   evaluate.py    # Recall@5 / MRR / answer accuracy / refusal accuracy
+  ablation.py    # BM25-only vs dense-only vs hybrid RRF (offline)
   synthetic_pilot.py  # offline synthetic retrieval / refusal / citation-wiring pilot
-eval/qa_set.jsonl  # 30 questions (25 answerable, 5 unanswerable)
-results/eval_results.md
+eval/qa_set.jsonl  # 60 questions (46 answerable, 14 unanswerable)
+results/eval_results.md               # 30-question full LLM run (2026-12-16)
+results/eval_results_retrieval_60q.md  # 60-question retrieval-only run
+results/ablation.md
+CASE_STUDY.md                           # 1-page English case study
 results/synthetic_pilot_report.md
 tests/test_ingest.py
 tests/test_rag.py        # refusal threshold + citation mapping
@@ -158,7 +182,7 @@ tests/test_api.py        # auth, input bounds, rate limit, timeout mapping
 ## 7. Limitations & next steps
 
 - Chunking is fixed-size; semantic chunking and table-aware parsing are the next iteration.
-- The eval set is small (30 questions) and written by me; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI. The synthetic pilot is a separate self-authored regression/load check, not external-user validation.
+- The eval set is small (60 questions, up from 30) and written by me; the full LLM run exists only for the first 30; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI. The synthetic pilot is a separate self-authored regression/load check, not external-user validation.
 - Reranker (e.g. `bge-reranker-v2-m3`) is not included yet; RRF covers most of it at this scale.
 - API guardrails are single-process: the rate limiter is in memory per worker (use a gateway or Redis for multi-worker), and there is no user/tenant auth, streaming, or answer-feedback loop yet. `/ask` refuses to serve until `API_TOKEN` is configured; `/health` remains open.
 
