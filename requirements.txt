@@ -1,7 +1,7 @@
 fastapi==0.165.0
 uvicorn[standard]==0.40.0
 streamlit==1.68.0
-openai==3.70.0
+openai==3.74.1
 python-dotenv==1.2.4
 qdrant-client==1.20.1
 fastembed==0.10.0
