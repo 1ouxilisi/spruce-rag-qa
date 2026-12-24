@@ -14,6 +14,7 @@
 - **3-min walkthrough video:** [Watch 3-min walkthrough](https://1ouxilisi.github.io/videos/spruce.html)
 - **Evaluation:** [`results/eval_results.md`](results/eval_results.md) · 60-question retrieval run: [`results/eval_results_retrieval_60q.md`](results/eval_results_retrieval_60q.md) · ablation: [`results/ablation.md`](results/ablation.md)
 - **Case study (English, 1 page):** [`CASE_STUDY.md`](CASE_STUDY.md)
+- **Independent RAG acceptance review:** [sample report (fictional company)](https://1ouxilisi.github.io/rag-eval-sample-report.html) · [service scope & pricing (Chinese)](https://1ouxilisi.github.io/rag-eval-audit.html)
 - **UI preview:** `docs/ui.png` (Streamlit page: answer sentence + citation card)
 
 ![Spruce RAG Streamlit UI](docs/ui.png)
@@ -187,6 +188,13 @@ tests/test_api.py        # auth, input bounds, rate limit, timeout mapping
 - The eval set is small (60 questions, up from 30) and written by me; the full LLM run exists only for the first 30; judge accuracy uses an LLM (same model as the answerer), with no held-out split or inter-rater agreement, and the judge step is not part of CI. The synthetic pilot is a separate self-authored regression/load check, not external-user validation.
 - Reranker (e.g. `bge-reranker-v2-m3`) is not included yet; RRF covers most of it at this scale.
 - API guardrails are single-process: the rate limiter is in memory per worker (use a gateway or Redis for multi-worker), and there is no user/tenant auth, streaming, or answer-feedback loop yet. `/ask` refuses to serve until `API_TOKEN` is configured; `/health` remains open.
+
+## 8. Independent RAG acceptance review
+
+If you are preparing a RAG / enterprise knowledge-base project for acceptance or regression, I offer a fixed-scope external review: 20–30 real questions, Recall@5 / MRR@5 / refusal accuracy, failure examples, prioritized fixes, and a rerunnable evaluation script — no production access required.
+
+- [Sample report (fictional company "Spruce Data")](https://1ouxilisi.github.io/rag-eval-sample-report.html)
+- [Service scope & pricing (Chinese)](https://1ouxilisi.github.io/rag-eval-audit.html)
 
 ## License
 
